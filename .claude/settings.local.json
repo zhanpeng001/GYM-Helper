@@ -1,0 +1,17 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(go version *)",
+      "Bash(npm --version)",
+      "Bash(go mod *)",
+      "Bash(npm install *)",
+      "Bash(npx vue-tsc *)",
+      "Bash(npx vite *)",
+      "Bash(open *)",
+      "Bash(npx --yes sharp-cli --help)",
+      "Bash(node *)",
+      "Bash(npx --package vue-tsc@2.2.0 --package typescript@5.7.2 vue-tsc --noEmit)",
+      "Bash(git config *)"
+    ]
+  }
+}
