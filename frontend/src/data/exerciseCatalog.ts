@@ -1,6 +1,6 @@
 import type { Exercise } from '../types/shared'
 
-const imagePath = (slug: string) => `/images/exercises/${slug}.webp`
+const imagePath = (slug: string) => `/images/exercises/${slug}.png`
 
 export const exerciseCatalog: Exercise[] = [
   {
