@@ -154,17 +154,25 @@ const heroImage = computed(() => {
 })
 const loading = ref(true)
 const error = ref(false)
+let loadRequestId = 0
 
 async function loadExercise() {
+  const requestId = ++loadRequestId
   const slug = route.params.slug as string
+  const isActiveRequest = () => requestId === loadRequestId && route.params.slug === slug
+
   imageFailed.value = false
   loading.value = true
   error.value = false
   try {
-    exercise.value = await fetchExerciseBySlug(slug)
+    const loadedExercise = await fetchExerciseBySlug(slug)
+    if (!isActiveRequest()) return
+    exercise.value = loadedExercise
   } catch {
+    if (!isActiveRequest()) return
     error.value = true
   } finally {
+    if (!isActiveRequest()) return
     loading.value = false
   }
 }
