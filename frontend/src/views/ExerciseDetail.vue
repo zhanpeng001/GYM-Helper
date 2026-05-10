@@ -57,9 +57,10 @@
       <div class="px-2 pt-2 pb-3">
         <div class="relative rounded-2xl overflow-hidden bg-dark-surface border border-dark-border shadow-xl shadow-accent/5">
           <img
-            :src="exercise.gifUrl"
+            :src="heroImage"
             :alt="exercise.name"
             class="w-full h-56 object-cover"
+            @error="imageFailed = true"
           />
           <!-- Gradient overlay at bottom -->
           <div class="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-dark-bg/80 to-transparent pointer-events-none" />
@@ -136,7 +137,7 @@
 </template>
 
 <script setup lang="ts">
-import { ref, onMounted, watch } from 'vue'
+import { computed, ref, onMounted, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { fetchExerciseBySlug } from '../api/exerciseApi'
 import type { Exercise } from '../types/shared'
@@ -145,11 +146,18 @@ const route = useRoute()
 const router = useRouter()
 
 const exercise = ref<Exercise | null>(null)
+const imageFailed = ref(false)
+const fallbackImage = '/images/exercises/fallback.webp'
+const heroImage = computed(() => {
+  if (!exercise.value || imageFailed.value) return fallbackImage
+  return exercise.value.gifUrl
+})
 const loading = ref(true)
 const error = ref(false)
 
 async function loadExercise() {
   const slug = route.params.slug as string
+  imageFailed.value = false
   loading.value = true
   error.value = false
   try {

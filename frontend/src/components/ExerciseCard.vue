@@ -6,10 +6,11 @@
     <!-- Thumbnail -->
     <div class="w-14 h-14 rounded-lg bg-dark-border flex-shrink-0 overflow-hidden relative">
       <img
-        :src="exercise.gifUrl"
+        :src="imageFailed ? fallbackImage : exercise.gifUrl"
         :alt="exercise.name"
         class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
         loading="lazy"
+        @error="imageFailed = true"
       />
       <div class="absolute inset-0 bg-accent/10 opacity-0 group-hover:opacity-100 transition-opacity" />
     </div>
@@ -39,9 +40,13 @@
 </template>
 
 <script setup lang="ts">
+import { ref } from 'vue'
 import type { ExerciseSummary } from '../types/shared'
 
 defineProps<{
   exercise: ExerciseSummary
 }>()
+
+const fallbackImage = '/images/exercises/fallback.webp'
+const imageFailed = ref(false)
 </script>
