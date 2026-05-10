@@ -47,6 +47,6 @@ defineProps<{
   exercise: ExerciseSummary
 }>()
 
-const fallbackImage = '/images/exercises/fallback.png'
+const fallbackImage = '/images/exercises/fallback.jpg'
 const imageFailed = ref(false)
 </script>

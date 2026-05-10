@@ -147,7 +147,7 @@ const router = useRouter()
 
 const exercise = ref<Exercise | null>(null)
 const imageFailed = ref(false)
-const fallbackImage = '/images/exercises/fallback.png'
+const fallbackImage = '/images/exercises/fallback.jpg'
 const heroImage = computed(() => {
   if (!exercise.value || imageFailed.value) return fallbackImage
   return exercise.value.gifUrl
